@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SK CourseBot Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heartbeat"></i> SK CourseBot Monitor</h1>
+            <p>Real-time monitoring dashboard</p>
+        </header>
+
+        <div class="status-grid">
+            <div class="status-card main-status" id="mainStatus">
+                <div class="status-icon">
+                    <i class="fas fa-circle" id="statusIcon"></i>
+                </div>
+                <div class="status-info">
+                    <h2 id="statusText">Checking...</h2>
+                    <p id="statusSubtext">Initializing monitor</p>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="metric">
+                    <h3>Response Time</h3>
+                    <div class="metric-value" id="responseTime">--</div>
+                    <div class="metric-unit">ms</div>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="metric">
+                    <h3>Uptime</h3>
+                    <div class="metric-value" id="uptime">--</div>
+                    <div class="metric-unit">%</div>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="metric">
+                    <h3>Last Check</h3>
+                    <div class="metric-value" id="lastCheck">--</div>
+                    <div class="metric-unit">ago</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="manualCheck" class="btn btn-primary">
+                <i class="fas fa-sync-alt"></i> Check Now
+            </button>
+            <button id="toggleMonitoring" class="btn btn-secondary">
+                <i class="fas fa-pause"></i> Pause
+            </button>
+        </div>
+
+        <div class="logs-section">
+            <h3><i class="fas fa-list"></i> Recent Checks</h3>
+            <div class="logs" id="logs">
+                <!-- Logs will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h4>Endpoint</h4>
+                <code>https://sk-coursetutor-chatbot-2ruyhoabhq-ue.a.run.app</code>
+            </div>
+            <div class="info-card">
+                <h4>Check Interval</h4>
+                <span>5 minutes</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
